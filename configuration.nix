@@ -75,21 +75,38 @@
     enable = true;
     enable32Bit = true;
   };
+  hardware.nvidia.modesetting.enable = true;
+
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
+  security.rtkit.enable = true;
   
   environment.systemPackages = with pkgs; [
     fastfetch
+    firefox
     git
     helix
     hyfetch
     lazygit
     nushell
     qutebrowser
-    tofi
+    w3m
   ];
 
   programs.sway = {
     enable = true;
     wrapperFeatures.gtk = true;
+    extraPackages = with pkgs; [
+      foot
+      swayidle
+      swaylock-effects
+      tofi
+      grim
+      slurp
+      brightnessctl
+    ];
   };
   # hardware.graphics.enable = true; # testing; may not be necessary
 
